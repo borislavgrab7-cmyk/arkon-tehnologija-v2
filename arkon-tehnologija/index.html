@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARKON TEHNOLOGIJA — Arhitektura · Dizajn · Inžinjering · Grafika</title>
+  <meta name="description" content="ARKON TEHNOLOGIJA — Arhitektura, dizajn, inžinjering i grafika." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 78'%3E%3Cpolygon points='8,16 102,6 42,40' fill='%2363BAFA' stroke='%23E8ECF2' stroke-width='3'/%3E%3Cpolygon points='8,16 42,40 34,70' fill='%23266AD4' stroke='%23E8ECF2' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <!-- Tanka linija napretka na vrhu -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- FIKSNI MINIMALISTIČKI HEADER -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#projekti" class="brand" data-nav="projekti" aria-label="ARKON TEHNOLOGIJA">
+        <img id="site-logo-img" class="brand-logo-custom" src="" alt="ARKON TEHNOLOGIJA" hidden />
+        <span id="site-logo-default" class="brand-default">
+          <svg class="brand-mark" viewBox="0 0 110 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="8,16 102,6 42,40" fill="#63BAFA" stroke="#E8ECF2" stroke-width="2" stroke-linejoin="miter" />
+            <polygon points="8,16 42,40 34,70" fill="#266AD4" stroke="#E8ECF2" stroke-width="2" stroke-linejoin="miter" />
+            <polygon points="42,40 102,6 54,48" fill="#3B89EC" stroke="#E8ECF2" stroke-width="1.6" stroke-linejoin="miter" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">ARKON</span>
+            <span class="brand-sub">TEHNOLOGIJA</span>
+          </div>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <button class="nav-btn is-active" data-nav="projekti" data-i18n="nav_projekti" type="button">PROJEKTI</button>
+        <button class="nav-btn" data-nav="usluge" data-i18n="nav_usluge" type="button">USLUGE</button>
+        <button class="nav-btn" data-nav="proizvodi" data-i18n="nav_proizvodi" type="button">PROIZVODI</button>
+        <button class="nav-btn" data-nav="alati" data-i18n="nav_alati" type="button">ALATI</button>
+        <button class="nav-btn" data-nav="kontakt" data-i18n="nav_kontakt" type="button">KONTAKT</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="topbar-contact">
+          <a href="tel:+38765988128">+387 65 988 128</a>
+          <a href="mailto:ranko.ivanovic83@gmail.com">ranko.ivanovic83@gmail.com</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Izbor jezika">
+          <button class="lang-btn is-active" data-lang="sr" type="button">SR</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         1. PROJEKTI — Full-bleed Hero Showcase + Asimetrična Monografija (20)
+         =================================================================== -->
+    <section id="panel-projekti" class="panel is-active" aria-label="Projekti">
+      <!-- HERO SHOWCASE -->
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-slides" id="hero-slides"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <div class="hero-meta-row">
+            <span id="hero-counter" class="mono-accent">01 / 05</span>
+            <span id="hero-cat" class="hero-cat">Arhitektura &middot; Banja Luka &middot; 2025</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="reveal-line-inner">Vila Horizont</span>
+          </h1>
+
+          <div class="hero-bottom-row">
+            <p id="hero-summary" class="hero-summary"></p>
+            <div class="hero-actions">
+              <button id="hero-open-btn" class="btn-editorial" data-i18n="hero_open" type="button">Otvori projekat &rarr;</button>
+              <a href="#katalog" class="btn-ghost-scroll" data-i18n="hero_all">Svih 20 projekata &darr;</a>
+            </div>
+          </div>
+
+          <!-- Minimalne linije napretka za 5 istaknutih projekata -->
+          <div id="hero-bars" class="hero-bars" role="tablist" aria-label="Istaknuti projekti"></div>
+        </div>
+      </div>
+
+      <!-- KATALOG SVIH 20 PROJEKATA -->
+      <div id="katalog" class="container catalog-section">
+        <div class="catalog-head">
+          <div>
+            <span class="mono-accent" data-i18n="cat_eyebrow">ARHIVA RADOVA &middot; 2021–2025</span>
+            <h2 class="catalog-heading" data-i18n="cat_heading">Izabrani projekti</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-bar" role="tablist" aria-label="Filter po kategoriji">
+              <button class="filter-pill is-active" data-filter="svi" type="button"><span data-i18n="flt_svi">Svi</span> <sup id="count-svi">20</sup></button>
+              <button class="filter-pill" data-filter="arhitektura" type="button"><span data-i18n="flt_arhitektura">Arhitektura</span> <sup id="count-arhitektura">0</sup></button>
+              <button class="filter-pill" data-filter="dizajn" type="button"><span data-i18n="flt_dizajn">Dizajn</span> <sup id="count-dizajn">0</sup></button>
+              <button class="filter-pill" data-filter="inzinjering" type="button"><span data-i18n="flt_inzinjering">Inžinjering</span> <sup id="count-inzinjering">0</sup></button>
+              <button class="filter-pill" data-filter="grafika" type="button"><span data-i18n="flt_grafika">Grafika</span> <sup id="count-grafika">0</sup></button>
+            </div>
+
+            <div class="mode-switch">
+              <button class="mode-btn is-active" data-view="editorial" data-i18n="view_editorial" type="button">Monografija</button>
+              <span class="mode-sep">/</span>
+              <button class="mode-btn" data-view="index" data-i18n="view_index" type="button">Indeks</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects-container" class="editorial-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. USLUGE — Čiste horizontalne arhitektonske trake
+         =================================================================== -->
+    <section id="panel-usluge" class="panel" aria-label="Usluge">
+      <div class="container subpage">
+        <div class="subpage-head">
+          <span class="mono-accent" data-i18n="us_eyebrow">DELATNOSTI</span>
+          <h1 data-i18n="us_heading">Usluge studija</h1>
+          <p data-i18n="us_sub">Od idejnog koncepta i urbanističkih provera do glavnog projekta, inženjeringa i autorskog nadzora.</p>
+        </div>
+
+        <div class="editorial-rows">
+          <article class="ed-row">
+            <span class="mono-accent">01</span>
+            <h2>Arhitektura</h2>
+            <p>Projektovanje porodičnih kuća, višeporodičnih stambenih objekata, poslovnih zgrada i planinskih objekata sa jasnom prostornom i konstruktivnom logikom.</p>
+            <ul>
+              <li>Idejna rešenja i studije lokacije</li>
+              <li>Glavni i izvođački projekti</li>
+              <li>Rekonstrukcije i adaptacije</li>
+            </ul>
+          </article>
+
+          <article class="ed-row">
+            <span class="mono-accent">02</span>
+            <h2>Dizajn</h2>
+            <p>Minimalistički enterijeri i ugradni nameštaj po meri, usmereni na proporciju, prirodno svetlo i dugotrajne materijale.</p>
+            <ul>
+              <li>Projekti stambenih i poslovnih enterijera</li>
+              <li>Detaljni crteži stolarije i rasvete</li>
+              <li>Autorski nadzor izvođenja</li>
+            </ul>
+          </article>
+
+          <article class="ed-row">
+            <span class="mono-accent">03</span>
+            <h2>Inžinjering</h2>
+            <p>Tehnička koordinacija svih faza, racionalizacija konstrukcije, predmeri i nadzor nad izvođenjem industrijskih i poslovnih objekata.</p>
+            <ul>
+              <li>Koordinacija konstrukcije i instalacija</li>
+              <li>Predmeri i tenderska dokumentacija</li>
+              <li>Stručni nadzor i konsalting</li>
+            </ul>
+          </article>
+
+          <article class="ed-row">
+            <span class="mono-accent">04</span>
+            <h2>Grafika</h2>
+            <p>Fotorealistična 3D vizualizacija, aksonometrijski preseci i prodajni katalozi za investitore i arhitektonske konkurse.</p>
+            <ul>
+              <li>3D eksterijeri i enterijeri</li>
+              <li>Tehnički dijagrami i preseci</li>
+              <li>Konkursne prezentacije</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PROIZVODI
+         =================================================================== -->
+    <section id="panel-proizvodi" class="panel" aria-label="Proizvodi">
+      <div class="container subpage">
+        <div class="subpage-head">
+          <span class="mono-accent" data-i18n="pr_eyebrow">TIPSKI SISTEMI</span>
+          <h1 data-i18n="pr_heading">Proizvodi</h1>
+          <p data-i18n="pr_sub">Razrađena tipska i modularna rešenja spremna za brzu prilagodbu konkretnoj parceli i regulacionom planu.</p>
+        </div>
+
+        <div class="product-showcase">
+          <article class="prod-item">
+            <div class="prod-img-wrap">
+              <img src="assets/images/proj-mountain.jpg" alt="Modularna planinska kuća M-120" loading="lazy" />
+            </div>
+            <div class="prod-info">
+              <span class="mono-accent">AR-01 &middot; 120 M² &middot; P + PK</span>
+              <h2>Modularna planinska kuća M-120</h2>
+              <p>Racionalan projekat kuće za odmor u drvenoj ili kombinovanoj konstrukciji, prilagodljiv kosim i ravnim terenima.</p>
+              <button class="btn-editorial" data-inquire="Modularna planinska kuća M-120" type="button">Pošalji upit &rarr;</button>
+            </div>
+          </article>
+
+          <article class="prod-item">
+            <div class="prod-img-wrap">
+              <img src="assets/images/proj-villa.jpg" alt="Porodična rezidencija R-180" loading="lazy" />
+            </div>
+            <div class="prod-info">
+              <span class="mono-accent">AR-02 &middot; 180 M² &middot; P + 1</span>
+              <h2>Porodična rezidencija R-180</h2>
+              <p>Savremena kuća ravnog krova sa jasnom podelom na dnevni i noćni trakt, velikim staklenim portalima i natkrivenom terasom.</p>
+              <button class="btn-editorial" data-inquire="Porodična rezidencija R-180" type="button">Pošalji upit &rarr;</button>
+            </div>
+          </article>
+
+          <article class="prod-item">
+            <div class="prod-img-wrap">
+              <img src="assets/images/proj-engineering.jpg" alt="Tipska čelična hala H-600" loading="lazy" />
+            </div>
+            <div class="prod-info">
+              <span class="mono-accent">IN-03 &middot; 600–2400 M² &middot; ČELIK</span>
+              <h2>Tipska čelična hala H-600</h2>
+              <p>Optimizovana čelična konstrukcija raspona 18–24 m sa mogućnošću dodavanja upravnog bloka i utovarnih rampi.</p>
+              <button class="btn-editorial" data-inquire="Tipska čelična hala H-600" type="button">Pošalji upit &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. ALATI — Kalkulator + CAD dijagram
+         =================================================================== -->
+    <section id="panel-alati" class="panel" aria-label="Alati">
+      <div class="container subpage">
+        <div class="subpage-head">
+          <span class="mono-accent" data-i18n="al_eyebrow">PROVERA PARCELE</span>
+          <h1 data-i18n="al_heading">Arhitektonski kalkulator</h1>
+          <p data-i18n="al_sub">Preliminarni proračun koeficijenta zauzetosti (k<sub>z</sub>), izgrađenosti (k<sub>i</sub>), BRGP-a i zapremine objekta.</p>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-controls">
+            <!-- Brzi arhitektonski preseti -->
+            <div class="preset-bar" aria-label="Brzi primeri objekata">
+              <span class="mono-muted">Primeri:</span>
+              <button class="preset-btn is-active" type="button" data-preset="650,180,2,3.1">Porodična kuća</button>
+              <button class="preset-btn" type="button" data-preset="900,280,3,3.2">Urbana vila</button>
+              <button class="preset-btn" type="button" data-preset="1200,540,5,3.0">Stambena zgrada</button>
+              <button class="preset-btn" type="button" data-preset="3500,1400,1,6.0">Industrijska hala</button>
+            </div>
+
+            <div class="tool-inputs">
+              <label class="field">
+                <span>Površina parcele (m²)</span>
+                <input type="number" id="calc-parcela" value="650" min="100" max="10000" step="10" />
+                <input type="range" class="cad-range" id="range-parcela" value="650" min="150" max="4000" step="10" aria-label="Klizač površine parcele" />
+              </label>
+              <label class="field">
+                <span>Osnova prizemlja — bruto (m²)</span>
+                <input type="number" id="calc-osnova" value="180" min="20" max="5000" step="5" />
+                <input type="range" class="cad-range" id="range-osnova" value="180" min="40" max="2000" step="5" aria-label="Klizač osnove prizemlja" />
+              </label>
+              <label class="field">
+                <span>Broj nadzemnih etaža</span>
+                <input type="number" id="calc-etaze" value="2" min="1" max="12" step="1" />
+                <input type="range" class="cad-range" id="range-etaze" value="2" min="1" max="8" step="1" aria-label="Klizač broja etaža" />
+              </label>
+              <label class="field">
+                <span>Spratna visina (m)</span>
+                <input type="number" id="calc-visina" value="3.1" min="2.4" max="8" step="0.1" />
+                <input type="range" class="cad-range" id="range-visina" value="3.1" min="2.6" max="6.5" step="0.1" aria-label="Klizač spratne visine" />
+              </label>
+            </div>
+
+            <div class="metrics-strip" aria-live="polite">
+              <div class="metric"><small>Zauzetost (k<sub>z</sub>)</small><strong id="res-kz">0.28 (27.7%)</strong></div>
+              <div class="metric"><small>Izgrađenost (k<sub>i</sub>)</small><strong id="res-ki">0.55</strong></div>
+              <div class="metric"><small>Ukupna BRGP</small><strong id="res-brgp">360 m²</strong></div>
+              <div class="metric"><small>Okvirna neto (~82%)</small><strong id="res-neto">295 m²</strong></div>
+              <div class="metric"><small>Zapremina</small><strong id="res-vol">1.116 m³</strong></div>
+              <div class="metric"><small>Slobodna parcela</small><strong id="res-free">470 m² (72.3%)</strong></div>
+            </div>
+
+            <div class="tool-actions">
+              <button id="calc-send-btn" class="btn-editorial" type="button">Pošalji parametre u upit &rarr;</button>
+              <button id="calc-copy-btn" class="btn-subtle" type="button">Kopiraj proračun</button>
+              <span id="calc-copy-status" class="mono-accent" role="status"></span>
+            </div>
+          </div>
+
+          <div class="cad-plate">
+            <div class="cad-head">
+              <span class="mono-accent">ŠEMA ZAUZETOSTI PARCELE</span>
+              <span id="cad-status-badge" class="cad-badge">OK</span>
+            </div>
+            <svg class="cad-svg" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="cad-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(88, 180, 245, 0.32)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <g stroke="rgba(255,255,255,0.045)" stroke-width="1">
+                <path d="M0 40H280M0 80H280M0 120H280M0 160H280M0 200H280M0 240H280M40 0V280M80 0V280M120 0V280M160 0V280M200 0V280M240 0V280" />
+              </g>
+              <g stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="140" y1="22" x2="140" y2="258" />
+                <line x1="22" y1="140" x2="258" y2="140" />
+              </g>
+              <rect x="32" y="32" width="216" height="216" stroke="rgba(230,228,223,0.45)" stroke-width="1.2" stroke-dasharray="7 4" />
+              <!-- Gornja kota gabarita -->
+              <line id="cad-dim-top" x1="82" y1="22" x2="198" y2="22" stroke="#58b4f5" stroke-width="1" />
+              <text id="cad-dim-top-txt" x="140" y="16" text-anchor="middle" fill="#989ca5" font-family="IBM Plex Mono, monospace" font-size="8.5">~13.4 m</text>
+              <!-- Kota odmaka od međe (levo) -->
+              <line id="cad-setback-line" x1="32" y1="140" x2="82" y2="140" stroke="rgba(230,228,223,0.55)" stroke-width="1" />
+              <text id="cad-setback-txt" x="57" y="135" text-anchor="middle" fill="#989ca5" font-family="IBM Plex Mono, monospace" font-size="7.5">~6.0 m</text>
+              <!-- Animirani gabarit -->
+              <rect id="cad-footprint-hatch" x="82" y="82" width="116" height="116" fill="url(#cad-hatch)" />
+              <rect id="cad-footprint" x="82" y="82" width="116" height="116" fill="rgba(88, 180, 245, 0.1)" stroke="#58b4f5" stroke-width="1.8" />
+              <text x="38" y="46" fill="#8b909a" font-family="IBM Plex Mono, monospace" font-size="8.5">PARCELA 100%</text>
+              <text id="cad-parcel-dim" x="242" y="242" text-anchor="end" fill="#666b75" font-family="IBM Plex Mono, monospace" font-size="8.5">~25.5 × 25.5 m</text>
+              <text id="cad-label-pct" x="140" y="138" text-anchor="middle" fill="#e6e4df" font-family="IBM Plex Mono, monospace" font-size="15">27.7%</text>
+              <text id="cad-label-sub" x="140" y="154" text-anchor="middle" fill="#58b4f5" font-family="IBM Plex Mono, monospace" font-size="9">OBJEKAT (P+1)</text>
+            </svg>
+
+            <div class="cad-elev">
+              <div class="cad-elev-meta">
+                <span class="mono-accent">PRESEK SPRATNOSTI</span>
+                <span id="cad-height-txt" class="mono-muted">H = 6.2 m</span>
+              </div>
+              <div id="cad-floors" class="cad-floors" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. KONTAKT
+         =================================================================== -->
+    <section id="panel-kontakt" class="panel" aria-label="Kontakt">
+      <div class="container subpage">
+        <div class="subpage-head">
+          <span class="mono-accent" data-i18n="ct_eyebrow">KONTAKT</span>
+          <h1 data-i18n="ct_heading">Započnimo razgovor o projektu</h1>
+          <p data-i18n="ct_sub">Direktno telefonom, putem Viber/WhatsApp poruke, email-a ili kratkog upita ispod.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-details">
+            <div>
+              <span class="mono-accent">STUDIO</span>
+              <p class="big-line">ARKON TEHNOLOGIJA</p>
+              <p class="muted-line" data-i18n="disciplines_line">Arhitektura · Dizajn · Inžinjering · Grafika</p>
+            </div>
+            <div>
+              <span class="mono-accent" data-i18n="ct_phone_lbl">TELEFON</span>
+              <p class="big-line"><a href="tel:+38765988128">+387 65 / 988-128</a></p>
+            </div>
+            <div>
+              <span class="mono-accent">EMAIL</span>
+              <p class="big-line"><a href="mailto:ranko.ivanovic83@gmail.com">ranko.ivanovic83@gmail.com</a></p>
+            </div>
+            <div>
+              <span class="mono-accent" data-i18n="ct_direct_lbl">DIREKTNA PORUKA</span>
+              <div class="direct-msg-btns">
+                <a class="msg-btn" href="viber://chat?number=%2B38765988128">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Viber
+                </a>
+                <a class="msg-btn" href="https://wa.me/38765988128?text=Pozdrav%2C%20%C5%BEelim%20upit%20za%20arhitektonski%20projekat." target="_blank" rel="noopener noreferrer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="clean-form">
+            <div class="form-2col">
+              <label class="field">
+                <span data-i18n="cf_name_lbl">Ime i prezime *</span>
+                <input type="text" id="cf-name" required placeholder="Vaše ime" />
+              </label>
+              <label class="field">
+                <span data-i18n="cf_contact_lbl">Email ili telefon *</span>
+                <input type="text" id="cf-contact" required placeholder="email@primer.com" />
+              </label>
+            </div>
+            <label class="field">
+              <span data-i18n="cf_subject_lbl">Tip projekta</span>
+              <input type="text" id="cf-subject" placeholder="npr. Idejno rešenje porodične kuće" />
+            </label>
+            <label class="field">
+              <span data-i18n="cf_msg_lbl">Kratak opis (lokacija, kvadratura, rok)</span>
+              <textarea id="cf-message" rows="5" required placeholder="Opišite projekat..."></textarea>
+            </label>
+            <div class="form-footer">
+              <button class="btn-editorial" data-i18n="cf_submit" type="submit">Pošalji upit &rarr;</button>
+              <span id="cf-status" class="mono-accent"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="admin-trigger" style="user-select:none;">&copy; <span id="footer-year">2026</span> ARKON TEHNOLOGIJA</span>
+      <span data-i18n="disciplines_line">Arhitektura &middot; Dizajn &middot; Inžinjering &middot; Grafika</span>
+      <a href="mailto:ranko.ivanovic83@gmail.com">ranko.ivanovic83@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- LEBDEĆI PREGLED SLIKE ZA INDEKS LISTU -->
+  <div id="hover-preview" class="hover-preview" aria-hidden="true">
+    <img id="hover-preview-img" src="" alt="" />
+  </div>
+
+  <!-- FULLSCREEN MONOGRAFIJA PROJEKTA -->
+  <div id="project-overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <header class="overlay-bar">
+      <div class="overlay-id">
+        <span id="ov-code" class="mono-accent">01</span>
+        <span id="ov-title" class="overlay-title">Vila Horizont</span>
+      </div>
+      <div class="overlay-actions">
+        <span id="ov-counter" class="mono-muted">01 / 03</span>
+        <button id="ov-close" class="overlay-close" data-i18n="ov_close" type="button">Zatvori &times;</button>
+      </div>
+    </header>
+
+    <div class="overlay-body">
+      <div class="overlay-visual">
+        <div class="overlay-stage">
+          <img id="ov-main-img" src="" alt="" />
+          <button id="ov-img-prev" class="ov-arrow prev" type="button" aria-label="Prethodna slika">&#8592;</button>
+          <button id="ov-img-next" class="ov-arrow next" type="button" aria-label="Sledeća slika">&#8594;</button>
+        </div>
+        <div id="ov-thumbs" class="overlay-thumbs"></div>
+      </div>
+
+      <aside class="overlay-aside">
+        <dl class="ov-specs">
+          <div><dt data-i18n="sp_cat">Kategorija</dt><dd id="ov-cat">—</dd></div>
+          <div><dt data-i18n="sp_loc">Lokacija</dt><dd id="ov-loc">—</dd></div>
+          <div><dt data-i18n="sp_area">Površina</dt><dd id="ov-area">—</dd></div>
+          <div><dt data-i18n="sp_year">Godina</dt><dd id="ov-year">—</dd></div>
+          <div><dt data-i18n="sp_status">Status</dt><dd id="ov-status">—</dd></div>
+        </dl>
+
+        <p id="ov-summary" class="ov-summary"></p>
+        <p id="ov-details" class="ov-details"></p>
+
+        <div class="ov-proj-nav">
+          <button id="ov-proj-prev" class="btn-editorial" data-i18n="ov_prev" type="button">&larr; Prethodni</button>
+          <button id="ov-proj-next" class="btn-editorial" data-i18n="ov_next" type="button">Sledeći &rarr;</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="data/projects.js?v=15"></script>
+  <script src="app.js?v=15"></script>
+</body>
+</html>

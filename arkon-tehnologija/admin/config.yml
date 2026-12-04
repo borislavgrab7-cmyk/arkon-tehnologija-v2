@@ -1,0 +1,55 @@
+# Decap CMS konfiguracija za ARKON TEHNOLOGIJA
+# Radi besplatno preko Netlify Identity + Git Gateway (bez baze podataka)
+
+backend:
+  name: git-gateway
+  branch: main # promeni u v2-animacije ako na Netlify-u objavljuješ tu granu
+
+# Omogućava i lokalno testiranje preko: npx decap-server
+local_backend: true
+
+media_folder: "assets/images"
+public_folder: "assets/images"
+
+locale: "en"
+
+collections:
+  - name: "katalog"
+    label: "Projekti (ARKON TEHNOLOGIJA)"
+    files:
+      - name: "projects"
+        label: "Lista svih projekata"
+        file: "data/projects.json"
+        fields:
+          - label: "Projekti"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.code}} — {{fields.title}} ({{fields.year}})"
+            fields:
+              - { label: "ID (redni broj)", name: "id", widget: "number", value_type: "int" }
+              - { label: "Šifra (npr. 01, 21)", name: "code", widget: "string" }
+              - { label: "Naziv projekta", name: "title", widget: "string" }
+              - label: "Kategorija (filter)"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "Arhitektura", value: "arhitektura" }
+                  - { label: "Dizajn", value: "dizajn" }
+                  - { label: "Inžinjering", value: "inzinjering" }
+                  - { label: "Grafika", value: "grafika" }
+              - { label: "Prikaz kategorije (npr. Arhitektura)", name: "categoryLabel", widget: "string", default: "Arhitektura" }
+              - { label: "Godina", name: "year", widget: "string", default: "2026" }
+              - { label: "Lokacija (grad)", name: "location", widget: "string" }
+              - { label: "Površina (npr. 340 m²)", name: "area", widget: "string" }
+              - label: "Status"
+                name: "status"
+                widget: "select"
+                options: ["Izvedeno", "U izgradnji", "Idejno rešenje", "Završeno", "Objavljeno"]
+                default: "Izvedeno"
+              - { label: "Naslovna slika (16:10 horizontalna)", name: "cover", widget: "image" }
+              - label: "Galerija slika"
+                name: "gallery"
+                widget: "list"
+                field: { label: "Slika", name: "image", widget: "image" }
+              - { label: "Kratak opis (1–2 rečenice)", name: "summary", widget: "text" }
+              - { label: "Detaljan opis projekta", name: "details", widget: "text" }

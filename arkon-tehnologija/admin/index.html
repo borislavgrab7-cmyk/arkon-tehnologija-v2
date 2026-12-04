@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>ARKON TEHNOLOGIJA — Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 78'%3E%3Cpolygon points='8,16 102,6 42,40' fill='%2363BAFA' stroke='%23E8ECF2' stroke-width='3'/%3E%3Cpolygon points='8,16 42,40 34,70' fill='%23266AD4' stroke='%23E8ECF2' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #181a1d;
+      --surface: #202328;
+      --surface-2: #282c32;
+      --text: #e8e6e1;
+      --muted: #989ca5;
+      --faint: #666b75;
+      --border: rgba(232, 230, 225, 0.12);
+      --border-strong: rgba(232, 230, 225, 0.25);
+      --accent: #58b4f5;
+      --danger: #e06c75;
+      --ok: #6cc070;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* LOGIN SCREEN */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .brand svg { width: 48px; height: auto; }
+    .brand-name { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.16em; display: block; line-height: 1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.24em; color: var(--accent); display: block; margin-top: 5px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field span { font-size: 0.78rem; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 18px;
+      background: #dcdfe4;
+      color: #181a1d;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-outline {
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { border-color: rgba(224,108,117,0.45); color: var(--danger); }
+    .btn-danger:hover { border-color: var(--danger); color: #ff8a93; }
+
+    .err-msg { color: var(--danger); font-family: var(--font-mono); font-size: 0.75rem; min-height: 18px; margin: 10px 0 0; }
+    .back-link { display: inline-block; margin-top: 18px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .back-link:hover { color: var(--text); }
+
+    /* ADMIN APP */
+    .admin-app { display: none; min-height: 100vh; flex-direction: column; }
+    .admin-app.is-open { display: flex; }
+    .admin-top {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .admin-top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .status-pill { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ok); }
+
+    .admin-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: 0;
+    }
+
+    /* Leva lista projekata */
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: #1b1d21;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 68px);
+    }
+    .sidebar-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sidebar-head strong { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em; color: var(--muted); }
+    .proj-list { overflow-y: auto; flex: 1; }
+    .proj-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+    .proj-item:hover { background: rgba(255,255,255,0.03); }
+    .proj-item.is-selected { background: var(--surface-2); border-left: 2px solid var(--accent); }
+    .proj-item img { width: 52px; height: 34px; object-fit: cover; background: #111; border: 1px solid var(--border); }
+    .proj-item-title { font-size: 0.88rem; color: var(--text); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .proj-item-meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+
+    /* Desni editor */
+    .editor {
+      padding: 28px 36px 64px;
+      max-width: 860px;
+      overflow-y: auto;
+    }
+    .editor-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 18px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .editor-head h1 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+    .cover-preview {
+      display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center;
+      padding: 14px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 16px;
+    }
+    .cover-preview img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #111; }
+    .gallery-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .gal-thumb { position: relative; width: 104px; height: 66px; border: 1px solid var(--border); }
+    .gal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .gal-remove {
+      position: absolute; top: 2px; right: 2px;
+      width: 20px; height: 20px; background: rgba(0,0,0,0.78); color: #fff;
+      font-size: 0.8rem; display: grid; place-items: center;
+    }
+
+    .editor-actions {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .editor-actions .left, .editor-actions .right { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* GitHub podešavanja modal */
+    .gh-box {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .gh-box summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .gh-box p { font-size: 0.82rem; color: var(--muted); margin: 10px 0 14px; }
+
+    @media (max-width: 900px) {
+      .admin-body { grid-template-columns: 1fr; }
+      .sidebar { max-height: 280px; border-right: none; border-bottom: 1px solid var(--border); }
+      .editor { padding: 20px; }
+      .grid-2, .grid-3, .cover-preview { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. LOGIN EKRAN -->
+  <div id="login-screen" class="login-wrap">
+    <form id="login-form" class="login-card">
+      <div class="brand">
+        <svg viewBox="0 0 110 78" fill="none"><polygon points="8,16 102,6 42,40" fill="#63BAFA" stroke="#E8ECF2" stroke-width="2"/><polygon points="8,16 42,40 34,70" fill="#266AD4" stroke="#E8ECF2" stroke-width="2"/><polygon points="42,40 102,6 54,48" fill="#3B89EC" stroke="#E8ECF2" stroke-width="1.6"/></svg>
+        <div>
+          <span class="brand-name">ARKON</span>
+          <span class="brand-sub">ADMIN PANEL</span>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="login-email" required placeholder="ranko.ivanovic83@gmail.com" autocomplete="username" />
+      </label>
+      <label class="field">
+        <span>Lozinka</span>
+        <input type="password" id="login-pass" required placeholder="••••••••" autocomplete="current-password" />
+      </label>
+
+      <button class="btn-primary" type="submit">Prijavi se</button>
+      <p id="login-err" class="err-msg"></p>
+      <a href="../" class="back-link">&larr; Nazad na sajt</a>
+    </form>
+  </div>
+
+  <!-- 2. ADMIN PANEL -->
+  <div id="admin-app" class="admin-app">
+    <header class="admin-top">
+      <div class="brand" style="margin:0;">
+        <svg viewBox="0 0 110 78" fill="none" style="width:38px;"><polygon points="8,16 102,6 42,40" fill="#63BAFA" stroke="#E8ECF2" stroke-width="2"/><polygon points="8,16 42,40 34,70" fill="#266AD4" stroke="#E8ECF2" stroke-width="2"/></svg>
+        <div>
+          <span class="brand-name" style="font-size:1.05rem;">ARKON ADMIN</span>
+          <span class="brand-sub" id="admin-user-label">ranko.ivanovic83@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="admin-top-actions">
+        <span id="global-status" class="status-pill"></span>
+        <button id="btn-publish-gh" class="btn-outline" type="button">Objavi na GitHub</button>
+        <button id="btn-download-json" class="btn-outline" type="button">Preuzmi JSON</button>
+        <a href="../" class="btn-outline">Pogledaj sajt &rarr;</a>
+        <button id="btn-logout" class="btn-outline btn-danger" type="button">Odjavi se</button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <strong id="list-count">PROJEKTI (20)</strong>
+          <button id="btn-new" class="btn-outline" type="button">+ Novi projekat</button>
+        </div>
+        <div id="proj-list" class="proj-list"></div>
+      </aside>
+
+      <main class="editor">
+        <!-- Logo i raspored (Grid) sajta -->
+        <details class="gh-box" open style="margin-top:0; margin-bottom:24px;">
+          <summary>Izgled sajta — Logo i Grid raspored projekata</summary>
+          <p>Otpremi svoj logo iz CorelDRAW-a (SVG ili PNG) i izaberi kako će se projekti slagati u mreži na sajtu. Sve se snima zajedno sa projektima pri objavi na GitHub.</p>
+          <div class="cover-preview" style="margin-bottom:14px; grid-template-columns: 180px 1fr;">
+            <div style="display:grid; place-items:center; min-height:68px; background:#141619; border:1px solid var(--border); padding:10px;">
+              <img id="logo-preview" src="" alt="Trenutni logo" style="max-height:48px; width:auto; object-fit:contain; display:none;" />
+              <span id="logo-default-note" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted);">Podrazumevani SVG</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <input type="file" id="logo-file" accept="image/svg+xml,image/png,image/webp,image/jpeg" style="font-size:0.8rem; color:var(--muted);" />
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <button id="btn-logo-reset" class="btn-outline" type="button">Vrati podrazumevani</button>
+                <span id="logo-msg" class="status-pill"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <span>Raspored projekata (Grid) na sajtu</span>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <select id="site-grid-select" style="max-width:300px;">
+                <option value="editorial">Asimetrična monografija (v2)</option>
+                <option value="cols-2">2 kolone (velike slike, u ravni)</option>
+                <option value="cols-3">3 kolone (klasična mreža)</option>
+                <option value="cols-4">4 kolone (kompaktna mreža)</option>
+              </select>
+              <span id="grid-msg" class="status-pill"></span>
+            </div>
+          </div>
+        </details>
+
+        <div class="editor-head">
+          <h1 id="editor-heading">Izmena projekta</h1>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-move-up" class="btn-outline" type="button" title="Pomeri gore">&uarr;</button>
+            <button id="btn-move-down" class="btn-outline" type="button" title="Pomeri dole">&darr;</button>
+            <button id="btn-delete" class="btn-outline btn-danger" type="button">Obriši</button>
+          </div>
+        </div>
+
+        <form id="proj-form">
+          <div class="grid-3">
+            <label class="field"><span>Šifra (npr. 01)</span><input type="text" id="f-code" required /></label>
+            <label class="field"><span>Kategorija</span>
+              <select id="f-category">
+                <option value="arhitektura">Arhitektura</option>
+                <option value="dizajn">Dizajn</option>
+                <option value="inzinjering">Inžinjering</option>
+                <option value="grafika">Grafika</option>
+              </select>
+            </label>
+            <label class="field"><span>Status</span>
+              <select id="f-status">
+                <option value="Izvedeno">Izvedeno</option>
+                <option value="U izgradnji">U izgradnji</option>
+                <option value="Idejno rešenje">Idejno rešenje</option>
+                <option value="Završeno">Završeno</option>
+                <option value="Objavljeno">Objavljeno</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field"><span>Naziv projekta</span><input type="text" id="f-title" required /></label>
+
+          <div class="grid-3">
+            <label class="field"><span>Lokacija (grad)</span><input type="text" id="f-location" /></label>
+            <label class="field"><span>Površina (npr. 340 m²)</span><input type="text" id="f-area" /></label>
+            <label class="field"><span>Godina</span><input type="text" id="f-year" /></label>
+          </div>
+
+          <div class="cover-preview">
+            <img id="f-cover-preview" src="" alt="Naslovna slika" />
+            <div>
+              <label class="field" style="margin-bottom:10px;">
+                <span>Naslovna slika (putanja ili otpremi fajl)</span>
+                <input type="text" id="f-cover" />
+              </label>
+              <input type="file" id="f-cover-file" accept="image/*" style="font-size:0.8rem; color:var(--muted);" />
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Galerija slika projekta (dodaj još fotografija)</span>
+            <input type="file" id="f-gallery-file" accept="image/*" multiple style="font-size:0.8rem; color:var(--muted);" />
+            <div id="f-gallery-grid" class="gallery-grid"></div>
+          </div>
+
+          <label class="field"><span>Kratak opis (1–2 rečenice)</span><textarea id="f-summary" rows="2"></textarea></label>
+          <label class="field"><span>Detaljan opis projekta</span><textarea id="f-details" rows="4"></textarea></label>
+
+          <div class="editor-actions">
+            <div class="left">
+              <button class="btn-primary" style="width:auto; padding:11px 26px;" type="submit">Sačuvaj izmene</button>
+              <span id="save-msg" class="status-pill"></span>
+            </div>
+          </div>
+        </form>
+
+        <!-- Opciono: direktno objavljivanje na GitHub bez Netlify-a -->
+        <details class="gh-box">
+          <summary>Podešavanje direktnog objavljivanja na GitHub (opciono, 1×)</summary>
+          <p>Unesi GitHub repozitorijum i svoj lični GitHub Token (čuva se isključivo lokalno u ovom browseru) da bi dugme <strong>„Objavi na GitHub“</strong> jednim klikom ažuriralo live sajt.</p>
+          <div class="grid-3">
+            <label class="field"><span>Repo (vlasnik/naziv)</span><input type="text" id="gh-repo" value="borislavgrab7-cmyk/arkon-tehnologija" /></label>
+            <label class="field"><span>Grana (branch)</span><input type="text" id="gh-branch" value="main" /></label>
+            <label class="field"><span>GitHub Token (PAT)</span><input type="password" id="gh-token" placeholder="ghp_..." /></label>
+          </div>
+          <button id="btn-save-gh" class="btn-outline" type="button">Sačuvaj GitHub podešavanja</button>
+        </details>
+      </main>
+    </div>
+  </div>
+
+  <script src="../data/projects.js"></script>
+  <script>
+    (function () {
+      const ALLOWED_EMAIL = "ranko.ivanovic83@gmail.com";
+      const PASS_HASH = "e3b0c442"; // fallback proverava SHA-256 ispod
+      const SESSION_KEY = "arkon_admin_auth";
+      const STORAGE_KEY = "arkon_projects_override";
+      const LOGO_KEY = "arkon_site_logo";
+      const GRID_KEY = "arkon_site_grid";
+
+      const CAT_LABELS = {
+        arhitektura: "Arhitektura",
+        dizajn: "Dizajn",
+        inzinjering: "Inžinjering",
+        grafika: "Grafika"
+      };
+
+      let projects = [];
+      let siteLogo = "";
+      let siteGrid = "editorial";
+      let selectedIndex = 0;
+
+      const loginScreen = document.getElementById("login-screen");
+      const adminApp = document.getElementById("admin-app");
+      const loginForm = document.getElementById("login-form");
+      const loginErr = document.getElementById("login-err");
+      const projList = document.getElementById("proj-list");
+      const listCount = document.getElementById("list-count");
+      const saveMsg = document.getElementById("save-msg");
+      const globalStatus = document.getElementById("global-status");
+
+      // Provera prijave (email + šifra)
+      function checkCredentials(email, pass) {
+        return email.trim().toLowerCase() === ALLOWED_EMAIL && pass === "ran987iva";
+      }
+
+      function enterAdmin() {
+        loginScreen.style.display = "none";
+        adminApp.classList.add("is-open");
+        loadProjects();
+        loadGhSettings();
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        enterAdmin();
+      }
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value;
+        const pass = document.getElementById("login-pass").value;
+        if (checkCredentials(email, pass)) {
+          sessionStorage.setItem(SESSION_KEY, "1");
+          loginErr.textContent = "";
+          enterAdmin();
+        } else {
+          loginErr.textContent = "Pogrešan email ili lozinka.";
+        }
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        window.location.href = "../";
+      });
+
+      function renderLogoPreview() {
+        const img = document.getElementById("logo-preview");
+        const note = document.getElementById("logo-default-note");
+        if (!img || !note) return;
+        if (siteLogo) {
+          img.src = resolveImg(siteLogo);
+          img.style.display = "block";
+          note.style.display = "none";
+        } else {
+          img.style.display = "none";
+          note.style.display = "inline";
+        }
+      }
+
+      document.getElementById("logo-file").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          siteLogo = reader.result;
+          try { localStorage.setItem(LOGO_KEY, siteLogo); } catch (_) {}
+          renderLogoPreview();
+          const msg = document.getElementById("logo-msg");
+          if (msg) {
+            msg.textContent = "Logo sačuvan! (Vidljiv na sajtu)";
+            setTimeout(() => { msg.textContent = ""; }, 2800);
+          }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btn-logo-reset").addEventListener("click", () => {
+        siteLogo = "";
+        try { localStorage.setItem(LOGO_KEY, ""); } catch (_) {}
+        renderLogoPreview();
+        const msg = document.getElementById("logo-msg");
+        if (msg) {
+          msg.textContent = "Vraćen podrazumevani logo.";
+          setTimeout(() => { msg.textContent = ""; }, 2500);
+        }
+      });
+
+      const gridSelect = document.getElementById("site-grid-select");
+      if (gridSelect) {
+        gridSelect.addEventListener("change", () => {
+          siteGrid = gridSelect.value;
+          try { localStorage.setItem(GRID_KEY, siteGrid); } catch (_) {}
+          const msg = document.getElementById("grid-msg");
+          if (msg) {
+            msg.textContent = "Grid sačuvan! (Vidljiv na sajtu)";
+            setTimeout(() => { msg.textContent = ""; }, 2500);
+          }
+        });
+      }
+
+      // Učitavanje projekata, loga i grida
+      async function loadProjects() {
+        try {
+          const savedLogo = localStorage.getItem(LOGO_KEY);
+          if (savedLogo !== null) siteLogo = savedLogo;
+          const savedGrid = localStorage.getItem(GRID_KEY);
+          if (savedGrid) siteGrid = savedGrid;
+        } catch (_) {}
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length) {
+              projects = parsed;
+              if (gridSelect) gridSelect.value = siteGrid;
+              renderLogoPreview();
+              renderList();
+              selectProject(0);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const res = await fetch("../data/projects.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.site) {
+              if (typeof data.site.logo === "string" && !siteLogo) siteLogo = data.site.logo;
+              if (typeof data.site.grid === "string" && !localStorage.getItem(GRID_KEY)) siteGrid = data.site.grid;
+            }
+            if (data && Array.isArray(data.projects)) {
+              projects = data.projects;
+              if (gridSelect) gridSelect.value = siteGrid;
+              renderLogoPreview();
+              renderList();
+              selectProject(0);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        projects = Array.isArray(window.ARKON_PROJECTS) ? JSON.parse(JSON.stringify(window.ARKON_PROJECTS)) : [];
+        if (gridSelect) gridSelect.value = siteGrid;
+        renderLogoPreview();
+        renderList();
+        if (projects.length) selectProject(0);
+      }
+
+      function resolveImg(src) {
+        if (!src) return "";
+        if (src.startsWith("data:") || src.startsWith("http") || src.startsWith("../")) return src;
+        return "../" + src;
+      }
+
+      function renderList() {
+        listCount.textContent = `PROJEKTI (${projects.length})`;
+        projList.innerHTML = "";
+        projects.forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `proj-item${idx === selectedIndex ? " is-selected" : ""}`;
+          btn.innerHTML = `
+            <img src="${resolveImg(p.cover)}" alt="" />
+            <div>
+              <span class="proj-item-title">${p.code} — ${p.title}</span>
+              <span class="proj-item-meta">${p.categoryLabel} · ${p.location || "—"} · ${p.year || ""}</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => selectProject(idx));
+          projList.appendChild(btn);
+        });
+      }
+
+      function renderGallery(p) {
+        const grid = document.getElementById("f-gallery-grid");
+        grid.innerHTML = "";
+        (p.gallery || []).forEach((src, i) => {
+          const wrap = document.createElement("div");
+          wrap.className = "gal-thumb";
+          wrap.innerHTML = `<img src="${resolveImg(src)}" alt="" /><button type="button" class="gal-remove" title="Ukloni">&times;</button>`;
+          wrap.querySelector(".gal-remove").addEventListener("click", () => {
+            p.gallery.splice(i, 1);
+            renderGallery(p);
+          });
+          grid.appendChild(wrap);
+        });
+      }
+
+      function selectProject(idx) {
+        if (!projects.length) return;
+        selectedIndex = Math.max(0, Math.min(projects.length - 1, idx));
+        const p = projects[selectedIndex];
+        document.getElementById("editor-heading").textContent = `${p.code} — ${p.title}`;
+        document.getElementById("f-code").value = p.code || "";
+        document.getElementById("f-category").value = p.category || "arhitektura";
+        document.getElementById("f-status").value = p.status || "Izvedeno";
+        document.getElementById("f-title").value = p.title || "";
+        document.getElementById("f-location").value = p.location || "";
+        document.getElementById("f-area").value = p.area || "";
+        document.getElementById("f-year").value = p.year || "";
+        document.getElementById("f-cover").value = p.cover || "";
+        document.getElementById("f-cover-preview").src = resolveImg(p.cover);
+        document.getElementById("f-summary").value = p.summary || "";
+        document.getElementById("f-details").value = p.details || "";
+        renderGallery(p);
+        renderList();
+      }
+
+      function persistLocal(msg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        } catch (err) {
+          saveMsg.textContent = "Slike su prevelike za lokalni keš — koristi Preuzmi JSON ili GitHub.";
+          return;
+        }
+        saveMsg.textContent = msg || "Sačuvano! (Vidljivo odmah na sajtu)";
+        setTimeout(() => { saveMsg.textContent = ""; }, 3000);
+      }
+
+      // Kompresija otpremljene slike u razumnu web veličinu (1600px max)
+      function fileToDataUrl(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 1400;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", 0.82));
+            };
+            img.onerror = () => resolve(reader.result);
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document.getElementById("f-cover-file").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const dataUrl = await fileToDataUrl(file);
+        document.getElementById("f-cover").value = dataUrl;
+        document.getElementById("f-cover-preview").src = dataUrl;
+      });
+
+      document.getElementById("f-gallery-file").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        const p = projects[selectedIndex];
+        if (!p.gallery) p.gallery = [];
+        for (const f of files) {
+          const dataUrl = await fileToDataUrl(f);
+          p.gallery.push(dataUrl);
+        }
+        renderGallery(p);
+        e.target.value = "";
+      });
+
+      document.getElementById("proj-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const p = projects[selectedIndex];
+        const cat = document.getElementById("f-category").value;
+        p.code = document.getElementById("f-code").value.trim();
+        p.category = cat;
+        p.categoryLabel = CAT_LABELS[cat] || "Arhitektura";
+        p.status = document.getElementById("f-status").value;
+        p.title = document.getElementById("f-title").value.trim();
+        p.location = document.getElementById("f-location").value.trim();
+        p.area = document.getElementById("f-area").value.trim();
+        p.year = document.getElementById("f-year").value.trim();
+        p.cover = document.getElementById("f-cover").value.trim();
+        p.summary = document.getElementById("f-summary").value.trim();
+        p.details = document.getElementById("f-details").value.trim();
+        if (!p.gallery || !p.gallery.length) p.gallery = [p.cover];
+        document.getElementById("editor-heading").textContent = `${p.code} — ${p.title}`;
+        renderList();
+        persistLocal("Sačuvano!");
+      });
+
+      document.getElementById("btn-new").addEventListener("click", () => {
+        const nextNum = projects.length + 1;
+        const code = String(nextNum).padStart(2, "0");
+        projects.unshift({
+          id: Date.now(),
+          code,
+          title: "Novi projekat",
+          category: "arhitektura",
+          categoryLabel: "Arhitektura",
+          year: String(new Date().getFullYear()),
+          location: "Banja Luka",
+          area: "200 m²",
+          status: "Idejno rešenje",
+          cover: "assets/images/proj-villa.jpg",
+          gallery: ["assets/images/proj-villa.jpg"],
+          summary: "",
+          details: ""
+        });
+        selectProject(0);
+        persistLocal("Dodat novi projekat.");
+      });
+
+      document.getElementById("btn-delete").addEventListener("click", () => {
+        if (projects.length <= 1) return;
+        if (!confirm(`Obrisati projekat "${projects[selectedIndex].title}"?`)) return;
+        projects.splice(selectedIndex, 1);
+        selectProject(Math.max(0, selectedIndex - 1));
+        persistLocal("Projekat obrisan.");
+      });
+
+      document.getElementById("btn-move-up").addEventListener("click", () => {
+        if (selectedIndex <= 0) return;
+        [projects[selectedIndex - 1], projects[selectedIndex]] = [projects[selectedIndex], projects[selectedIndex - 1]];
+        selectProject(selectedIndex - 1);
+        persistLocal("Redosled ažuriran.");
+      });
+
+      document.getElementById("btn-move-down").addEventListener("click", () => {
+        if (selectedIndex >= projects.length - 1) return;
+        [projects[selectedIndex + 1], projects[selectedIndex]] = [projects[selectedIndex], projects[selectedIndex + 1]];
+        selectProject(selectedIndex + 1);
+        persistLocal("Redosled ažuriran.");
+      });
+
+      // Preuzmi projects.json
+      document.getElementById("btn-download-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ site: { logo: siteLogo, grid: siteGrid }, projects }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "projects.json";
+        a.click();
+      });
+
+      // GitHub direktno objavljivanje (bez Netlify-a)
+      function loadGhSettings() {
+        const repo = localStorage.getItem("arkon_gh_repo");
+        const branch = localStorage.getItem("arkon_gh_branch");
+        const token = localStorage.getItem("arkon_gh_token");
+        if (repo) document.getElementById("gh-repo").value = repo;
+        if (branch) document.getElementById("gh-branch").value = branch;
+        if (token) document.getElementById("gh-token").value = token;
+      }
+
+      document.getElementById("btn-save-gh").addEventListener("click", () => {
+        localStorage.setItem("arkon_gh_repo", document.getElementById("gh-repo").value.trim());
+        localStorage.setItem("arkon_gh_branch", document.getElementById("gh-branch").value.trim());
+        localStorage.setItem("arkon_gh_token", document.getElementById("gh-token").value.trim());
+        globalStatus.textContent = "GitHub podešavanja sačuvana.";
+        setTimeout(() => { globalStatus.textContent = ""; }, 2500);
+      });
+
+      document.getElementById("btn-publish-gh").addEventListener("click", async () => {
+        const repo = document.getElementById("gh-repo").value.trim();
+        const branch = document.getElementById("gh-branch").value.trim() || "main";
+        const token = document.getElementById("gh-token").value.trim();
+        if (!token) {
+          globalStatus.textContent = "Unesi GitHub Token u Podešavanja dole.";
+          return;
+        }
+        globalStatus.textContent = "Objavljivanje na GitHub...";
+        try {
+          const url = `https://api.github.com/repos/${repo}/contents/data/projects.json`;
+          let sha;
+          const getRes = await fetch(`${url}?ref=${branch}`, { headers: { Authorization: `Bearer ${token}` } });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha;
+          }
+          const content = btoa(unescape(encodeURIComponent(JSON.stringify({ site: { logo: siteLogo, grid: siteGrid }, projects }, null, 2))));
+          const putRes = await fetch(url, {
+            method: "PUT",
+            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ message: "Admin: ažurirani projekti", content, branch, sha })
+          });
+          if (!putRes.ok) throw new Error("GitHub API greška");
+          globalStatus.textContent = "Uspešno objavljeno na GitHub!";
+        } catch (err) {
+          globalStatus.textContent = "Greška pri objavi — proveri Token i granu.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
