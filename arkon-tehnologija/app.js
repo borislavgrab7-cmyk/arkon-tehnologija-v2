@@ -642,6 +642,9 @@
       imgEl.src = logoSrc;
       imgEl.hidden = false;
       defEl.hidden = true;
+    } else if (imgEl.getAttribute("src")) {
+      imgEl.hidden = false;
+      defEl.hidden = true;
     } else {
       imgEl.hidden = true;
       defEl.hidden = false;
