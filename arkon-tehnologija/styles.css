@@ -1416,8 +1416,29 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 760px) {
-  .topbar-inner { grid-template-columns: 1fr; gap: 12px; }
-  .main-nav { justify-content: flex-start; gap: 8px 18px; }
+  .topbar-inner {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 10px 16px;
+  }
+  .brand-logo-custom {
+    height: 38px;
+  }
+  .main-nav {
+    grid-column: 1 / -1;
+    order: 3;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    padding: 4px 0;
+  }
   .editorial-grid { gap: 40px 0; }
   .ed-card, .ed-card.span-wide, .ed-card.span-narrow, .ed-card.span-half {
     grid-column: span 12;
