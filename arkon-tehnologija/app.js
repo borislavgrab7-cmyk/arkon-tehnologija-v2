@@ -537,7 +537,7 @@
   const I18N = {
     sr: {
       nav_projekti: "PROJEKTI", nav_usluge: "USLUGE", nav_proizvodi: "PROIZVODI", nav_alati: "ALATI", nav_kontakt: "KONTAKT",
-      hero_open: "Otvori projekat →", hero_all: "Svih 20 projekata ↓",
+      hero_open: "Otvori projekat →", hero_all: "Svi projekti ↓",
       cat_eyebrow: "ARHIVA RADOVA · 2021–2025", cat_heading: "Izabrani projekti",
       flt_svi: "Svi", flt_arhitektura: "Arhitektura", flt_dizajn: "Dizajn", flt_inzinjering: "Inžinjering", flt_grafika: "Grafika",
       view_editorial: "Monografija", view_index: "Indeks",
@@ -554,7 +554,7 @@
     },
     en: {
       nav_projekti: "PROJECTS", nav_usluge: "SERVICES", nav_proizvodi: "PRODUCTS", nav_alati: "TOOLS", nav_kontakt: "CONTACT",
-      hero_open: "View project →", hero_all: "All 20 projects ↓",
+      hero_open: "View project →", hero_all: "All projects ↓",
       cat_eyebrow: "ARCHIVE · 2021–2025", cat_heading: "Selected Projects",
       flt_svi: "All", flt_arhitektura: "Architecture", flt_dizajn: "Design", flt_inzinjering: "Engineering", flt_grafika: "Graphics",
       view_editorial: "Monograph", view_index: "Index",
@@ -651,9 +651,14 @@
     }
   }
 
+  const DATA_VERSION = "real-v1";
   let siteLogo = "";
   let loadedFromAdminCache = false;
   try {
+    if (localStorage.getItem("arkon_data_version") !== DATA_VERSION) {
+      localStorage.removeItem("arkon_projects_override");
+      localStorage.setItem("arkon_data_version", DATA_VERSION);
+    }
     const savedLogo = localStorage.getItem("arkon_site_logo");
     if (savedLogo !== null) siteLogo = savedLogo;
     const savedGrid = localStorage.getItem("arkon_site_grid");
