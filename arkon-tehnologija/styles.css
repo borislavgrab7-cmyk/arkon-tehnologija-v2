@@ -1418,11 +1418,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @media (max-width: 760px) {
   .topbar-inner {
     grid-template-columns: 1fr auto;
-    gap: 10px 12px;
+    gap: 8px 12px;
     padding: 10px 16px;
   }
   .brand-logo-custom {
-    height: 38px;
+    height: 36px;
   }
   .main-nav {
     grid-column: 1 / -1;
@@ -1434,20 +1434,213 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     border-top: 1px solid var(--border);
   }
   .nav-btn {
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     letter-spacing: 0.05em;
     white-space: nowrap;
     padding: 4px 0;
   }
-  .editorial-grid { gap: 40px 0; }
+
+  /* Hero na telefonu: proporcije bez preteranog sečenja rendera */
+  .hero-stage {
+    height: 66svh;
+    min-height: 430px;
+    max-height: 540px;
+  }
+  .hero-content {
+    padding: 0 18px 24px;
+  }
+  .hero-meta-row {
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .hero-meta-row .mono-accent {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hero-cat {
+    font-size: 0.65rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.3rem);
+    margin-bottom: 12px;
+  }
+  .hero-bottom-row {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .hero-summary {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .btn-editorial {
+    padding: 9px 15px;
+    font-size: 0.72rem;
+  }
+  .btn-ghost-scroll {
+    font-size: 0.68rem;
+  }
+  .hero-bars {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .hero-bar-label { display: none; }
+
+  /* Katalog na telefonu */
+  .catalog-section {
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+  .catalog-head {
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  .catalog-heading {
+    font-size: 1.55rem;
+  }
+  .catalog-controls {
+    width: 100%;
+    gap: 12px;
+  }
+  .filter-bar {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 16px;
+    padding-bottom: 4px;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+  .editorial-grid { gap: 24px 0; }
   .ed-card, .ed-card.span-wide, .ed-card.span-narrow, .ed-card.span-half {
     grid-column: span 12;
     margin-top: 0;
   }
-  .hero-bars { grid-template-columns: repeat(5, 1fr); }
-  .hero-bar-label { display: none; }
-  .index-row { grid-template-columns: 40px 1fr 60px; }
+  .ed-card.span-narrow .ed-figure {
+    aspect-ratio: 16 / 10;
+  }
+  .ed-caption {
+    padding: 12px 14px 14px;
+    gap: 10px;
+  }
+  .ed-title {
+    font-size: 1rem;
+  }
+  .ed-meta {
+    font-size: 0.68rem;
+  }
+
+  /* Indeks lista */
+  .index-row {
+    grid-template-columns: 36px 1fr 52px;
+    padding: 14px 4px;
+  }
   .index-row .hide-sm { display: none; }
-  .tool-inputs, .metrics-strip, .form-2col { grid-template-columns: 1fr; }
   .hover-preview { display: none; }
+
+  /* Podstranice (Usluge, Proizvodi, Alati, Kontakt) */
+  .subpage {
+    padding-top: 36px;
+    padding-bottom: 64px;
+  }
+  .subpage-head {
+    margin-bottom: 32px;
+  }
+  .subpage-head h1 {
+    font-size: 1.75rem;
+  }
+  .ed-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+  }
+  .ed-row p, .ed-row ul { grid-column: auto; }
+  .prod-item {
+    gap: 20px;
+    padding-bottom: 32px;
+  }
+  .tool-inputs, .form-2col { grid-template-columns: 1fr; }
+  .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { padding: 14px 12px; }
+  .metric strong { font-size: 0.92rem; }
+  .direct-msg-btns { width: 100%; }
+  .msg-btn { flex: 1; justify-content: center; }
+
+  /* Fullscreen Monografija Projekta na telefonu */
+  .overlay {
+    overflow-x: hidden;
+  }
+  .overlay-bar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .overlay-id {
+    min-width: 0;
+    gap: 8px;
+  }
+  .overlay-title {
+    font-size: 0.96rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .overlay-actions {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .overlay-close,
+  .overlay-actions .mono-muted {
+    white-space: nowrap;
+  }
+  .overlay-visual {
+    padding: 16px;
+    min-width: 0;
+    width: 100%;
+  }
+  .overlay-stage {
+    flex: none;
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+  .ov-arrow {
+    width: 36px;
+    height: 36px;
+  }
+  .overlay-thumbs {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .ov-thumb {
+    width: 72px;
+    height: 46px;
+    flex-shrink: 0;
+  }
+  .overlay-aside {
+    padding: 20px 16px 32px;
+    gap: 18px;
+  }
+  .ov-proj-nav .btn-editorial {
+    flex: 1;
+    justify-content: center;
+  }
 }

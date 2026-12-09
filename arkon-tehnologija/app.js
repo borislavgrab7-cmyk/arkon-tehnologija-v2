@@ -104,7 +104,8 @@
     });
 
     heroCounter.textContent = `${String(heroIndex + 1).padStart(2, "0")} / ${String(featured.length).padStart(2, "0")}`;
-    heroCat.innerHTML = `${proj.categoryLabel} &middot; ${proj.location} &middot; ${proj.area} &middot; ${proj.year}`;
+    const metaParts = [proj.categoryLabel, proj.location, proj.area && proj.area !== "—" ? proj.area : null, proj.year].filter(Boolean);
+    heroCat.innerHTML = metaParts.join(" &middot; ");
     heroTitle.innerHTML = `<span class="reveal-line-inner">${proj.title}</span>`;
     heroSummary.textContent = proj.summary;
   }
